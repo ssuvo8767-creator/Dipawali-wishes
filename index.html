@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Diwali!</title>
+    <style>
+        /* --- General Styling & Festive Theme --- */
+        @import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+
+        :root {
+            --glow-color: #ff9900;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+            background-color: #0c001f;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        .main-container {
+            position: relative;
+            z-index: 10;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 2rem 3rem;
+            border-radius: 15px;
+            border: 1px solid var(--glow-color);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        /* --- Glowing Headline --- */
+        h1 {
+            font-family: 'Lobster', cursive;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px var(--glow-color), 0 0 40px var(--glow-color), 0 0 50px var(--glow-color), 0 0 60px var(--glow-color), 0 0 70px var(--glow-color);
+            }
+            to {
+                text-shadow: 0 0 20px #fff, 0 0 30px #ffaa00, 0 0 40px #ffaa00, 0 0 50px #ffaa00, 0 0 60px #ffaa00, 0 0 70px #ffaa00, 0 0 80px #ffaa00;
+            }
+        }
+
+        /* --- Input & Button Styling --- */
+        p {
+            font-size: 1.2rem;
+            color: #f0f0f0;
+        }
+
+        .input-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        #name-input {
+            padding: 10px;
+            font-size: 1rem;
+            border: 2px solid var(--glow-color);
+            border-radius: 5px;
+            background-color: #1a033a;
+            color: #fff;
+            width: 60%;
+        }
+
+        #name-input:focus {
+            outline: none;
+            box-shadow: 0 0 10px var(--glow-color);
+        }
+
+        #generate-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--glow-color);
+            color: #0c001f;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #generate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px var(--glow-color);
+        }
+
+        /* --- Link and Share Button --- */
+        #link-display {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            word-wrap: break-word;
+        }
+
+        #link-display a {
+            color: #ffc36a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+        
+        #share-container {
+            margin-top: 1rem;
+        }
+
+        .share-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            background-color: #25D366;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .share-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #25D366;
+        }
+
+        .whatsapp-logo {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* --- Fireworks --- */
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 1;
+            animation: firework-launch 1s ease-out forwards;
+        }
+
+        .particle {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            animation: firework-explode 0.8s ease-out forwards;
+        }
+
+        @keyframes firework-launch {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes firework-explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(30); /* Controls explosion size */
+                opacity: 0;
+            }
+        }
+
+
+        /* --- Responsiveness --- */
+        @media (max-width: 768px) {
+            .main-container {
+                padding: 1.5rem;
+                width: 90%;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+            .input-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            #name-input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fireworks-container" id="fireworks-container"></div>
+
+    <div class="main-container">
+        <h1 id="greeting-headline">Happy Diwali</h1>
+        <p>Enter your name to create a personalized greeting!</p>
+        <div class="input-container">
+            <input type="text" id="name-input" placeholder="Your Name">
+            <button id="generate-btn">OK</button>
+        </div>
+        <div id="link-display" style="display: none;"></div>
+        <div id="share-container" style="display: none;"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const headline = document.getElementById('greeting-headline');
+            const nameInput = document.getElementById('name-input');
+            const generateBtn = document.getElementById('generate-btn');
+            const linkDisplay = document.getElementById('link-display');
+            const shareContainer = document.getElementById('share-container');
+            const fireworksContainer = document.getElementById('fireworks-container');
+
+            // 1. Check for 'from' query parameter on page load
+            const urlParams = new URLSearchParams(window.location.search);
+            const fromName = urlParams.get('from');
+
+            if (fromName) {
+                headline.textContent = `Happy Diwali from ${decodeURIComponent(fromName)}`;
+            }
+
+            // 2. Generate shareable link on button click
+            generateBtn.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                if (name) {
+                    const baseUrl = `${window.location.origin}${window.location.pathname}`;
+                    const shareableLink = `${baseUrl}?from=${encodeURIComponent(name)}`;
+                    
+                    // Display the link
+                    linkDisplay.innerHTML = `Your shareable link: <a href="${shareableLink}" target="_blank">${shareableLink}</a>`;
+                    linkDisplay.style.display = 'block';
+
+                    // Generate and display share button
+                    createShareButton(shareableLink, name);
+                    shareContainer.style.display = 'block';
+                } else {
+                    alert('Please enter a name!');
+                }
+            });
+            
+            // 3. Create the WhatsApp/Native Share button
+            function createShareButton(link, name) {
+                const greetingText = `Diwali wishes from ${name}! ✨`;
+                const fullShareText = `${greetingText} \nCheck it out: ${link}`;
+
+                // Use Navigator.share on mobile if available
+                if (navigator.share) {
+                    shareContainer.innerHTML = `
+                        <a href="#" class="share-button" id="native-share-btn">
+                            <svg class="whatsapp-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.8 0-67.6-9.5-97.8-27.2l-6.9-4.1-72.7 19.1L48 358.3l-4.4-7.1C23.6 318.5 16 282.8 16 244c0-114.7 93.3-208 208-208 57.8 0 111.3 22.5 151.2 62.4 39.9 39.9 62.3 93.4 62.3 151.2 0 114.8-93.4 208-208.1 208zM223.9 104c-11.7 0-21.2 9.5-21.2 21.2v75.9c0 11.7 9.5 21.2 21.2 21.2h43.1c11.7 0 21.2-9.5 21.2-21.2s-9.5-21.2-21.2-21.2h-21.9V125.2c0-11.7-9.5-21.2-21.2-21.2zm-43.1 176.4c-11.7 0-21.2 9.5-21.2 21.2v21.2c0 11.7 9.5 21.2 21.2 21.2h86.3c11.7 0 21.2-9.5 21.2-21.2v-21.2c0-11.7-9.5-21.2-21.2-21.2h-86.3z"/></svg>
+                            <span>Share Greeting</span>
+                        </a>`;
+                    document.getElementById('native-share-btn').addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        try {
+                            await navigator.share({
+                                title: `Happy Diwali from ${name}`,
+                                text: greetingText,
+                                url: link,
+                            });
+                        } catch (err) {
+                            console.error("Share failed:", err.message);
+                        }
+                    });
+                } else {
+                    // Fallback to a direct WhatsApp link
+                    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(fullShareText)}`;
+                    shareContainer.innerHTML = `
+                        <a href="${whatsappUrl}" class="share-button" target="_blank">
+                            <svg class="whatsapp-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12C2 17.523 6.477 22 12 22C17.523 22 22 17.523 22 12C22 6.477 17.523 2 12 2ZM8.125 16.994C7.886 16.913 6.818 16.418 6.643 16.353C6.469 16.288 6.223 16.241 6.003 16.489C5.783 16.738 5.253 17.29 5.093 17.477C4.932 17.665 4.772 17.693 4.507 17.589C4.242 17.485 3.328 17.166 2.228 16.155C1.353 15.343 0.812 14.28 0.697 14.032C0.582 13.784 0.701 13.564 0.82 13.43C0.926 13.309 1.058 13.144 1.202 12.98C1.346 12.815 1.401 12.68 1.495 12.485C1.589 12.29 1.561 12.125 1.504 11.98C1.447 11.836 0.941 10.573 0.748 10.1C0.554 9.626 0.362 9.702 0.201 9.69C0.04 9.677 -0.107 9.245 -0.107 8.814C-0.107 8.383 0.147 8.01 0.285 7.85C0.423 7.69 0.638 7.558 0.826 7.558C1.014 7.558 1.174 7.586 1.306 7.614C1.438 7.642 1.898 7.87 2.383 8.355C2.868 8.84 3.205 9.176 3.324 9.351C3.444 9.526 3.535 9.702 3.444 9.526C3.593 9.764 3.565 9.929 3.508 10.073C3.451 10.217 3.407 10.315 3.342 10.404C3.277 10.493 3.222 10.569 3.165 10.634C3.108 10.699 3.033 10.775 3.108 10.889C3.184 11.003 3.497 11.533 4.027 12.035C4.715 12.699 5.378 13.064 5.584 13.211C5.789 13.358 5.922 13.33 6.071 13.155C6.22 12.98 6.547 12.559 6.722 12.281C6.896 12.003 7.072 11.956 7.276 12.013C7.481 12.07 8.447 12.565 8.712 12.699C8.977 12.833 9.152 12.909 9.209 12.998C9.266 13.087 9.124 13.382 8.974 13.63C8.825 13.878 8.252 14.39 7.886 14.652C7.52 14.914 7.52 15.089 7.735 15.178C7.95 15.267 8.795 15.545 9.748 15.987C10.701 16.428 11.417 16.643 11.754 16.747C12.091 16.851 12.678 16.823 12.915 16.574C13.18 16.297 13.78 15.65 13.995 15.345C14.21 15.04 14.425 14.993 14.68 15.074C14.935 15.155 15.902 15.65 16.239 15.794C16.576 15.938 16.822 16.003 16.893 16.07C16.963 16.137 16.935 16.51 16.821 16.772C16.706 17.034 16.155 17.478 15.625 17.653C15.095 17.828 14.662 17.892 14.326 17.758C13.99 17.624 13.118 17.385 12.339 17.071C11.559 16.756 10.375 16.273 9.423 15.831C8.471 15.389 7.429 15.201 7.224 15.144C7.019 15.087 6.647 15.201 6.31 15.421C5.974 15.641 5.433 16.082 5.096 16.242C4.759 16.402 4.422 16.467 4.157 16.363C3.892 16.259 3.473 16.125 3.247 16.011C3.021 15.897 2.726 15.763 2.511 15.543C2.296 15.323 2.11 15.117 1.95 14.922C1.79 14.727 1.616 14.507 1.455 14.242C1.294 13.977 1.134 13.712 0.985 13.434C0.836 13.156 0.697 12.879 0.582 12.59C0.467 12.301 0.363 12.012 0.288 11.724C0.212 11.435 0.147 11.147 0.109 10.858C0.071 10.569 0.043 10.28 0.043 9.991C0.043 9.702 0.071 9.413 0.109 9.125C0.147 8.836 0.212 8.547 0.288 8.259C0.363 7.97 0.467 7.681 0.582 7.393C0.697 7.104 0.836 6.826 0.985 6.548C1.134 6.27 1.294 6.005 1.455 5.74C1.616 5.475 1.79 5.255 1.95 5.06C2.11 4.865 2.296 4.659 2.511 4.439C2.726 4.219 3.021 4.085 3.247 3.971C3.473 3.857 3.892 3.723 4.157 3.619C4.422 3.515 4.759 3.58 5.096 3.74C5.433 3.9 5.974 4.341 6.31 4.561C6.647 4.781 7.019 4.895 7.224 4.838C7.429 4.781 8.471 4.593 9.423 4.151C10.375 3.709 11.559 3.226 12.339 2.912C13.118 2.597 13.99 2.358 14.326 2.224C14.662 2.09 15.095 2.155 15.625 2.33C16.155 2.505 16.706 2.949 16.821 3.211C16.935 3.473 16.963 3.845 16.893 3.913C16.822 3.98 16.576 4.045 16.239 4.189C15.902 4.333 14.935 4.828 14.68 4.909C14.425 4.974 14.21 4.927 13.995 4.622C13.78 4.318 13.18 3.676 12.915 3.4C12.678 3.149 12.091 3.121 11.754 3.225C11.417 3.329 10.701 3.544 9.748 3.986C8.795 4.428 7.95 4.706 7.735 4.795C7.52 4.884 7.52 5.059 7.886 5.321C8.252 5.583 8.825 6.095 8.974 6.343C9.124 6.591 9.266 6.886 9.209 6.975C9.152 7.064 8.977 7.14 8.712 7.274C8.447 7.408 7.481 7.903 7.276 7.96C7.072 8.017 6.896 7.97 6.722 7.692C6.547 7.414 6.22 6.993 6.071 6.818C5.922 6.643 5.789 6.615 5.584 6.762C5.378 6.909 4.715 7.274 4.027 7.938C3.497 8.438 3.184 8.968 3.108 9.082C3.033 9.196 3.108 9.272 3.165 9.337C3.222 9.402 3.277 9.478 3.342 9.567C3.407 9.656 3.451 9.754 3.508 9.898C3.565 10.042 3.593 10.207 3.444 10.445C3.324 10.62 2.868 11.125 2.383 11.61C1.898 12.095 1.438 12.324 1.306 12.352C1.174 12.38 1.014 12.408 0.826 12.408C0.638 12.408 0.423 12.276 0.285 12.116C0.147 11.956 -0.107 11.584 -0.107 11.153C-0.107 10.722 0.04 10.29 0.201 10.277C0.362 10.264 0.554 10.34 0.748 10.814C0.941 11.288 1.447 12.551 1.504 12.695C1.561 12.84 1.589 13.005 1.495 13.199C1.401 13.394 1.346 13.529 1.202 13.694C1.058 13.859 0.926 14.024 0.82 14.145C0.701 14.271 0.582 14.491 0.697 14.739C0.812 14.987 1.353 16.052 2.228 16.864C3.328 17.875 4.242 18.194 4.507 18.298C4.772 18.402 4.932 18.374 5.093 18.186C5.253 17.998 5.783 17.441 6.003 17.192C6.223 16.944 6.469 16.897 6.643 16.962C6.818 17.027 7.886 17.522 8.125 17.603C8.364 17.684 8.579 17.712 8.754 17.623C8.929 17.534 9.47 17.135 9.774 16.83C10.079 16.525 10.356 16.488 10.611 16.577C10.866 16.666 11.833 17.161 12.17 17.305C12.507 17.449 12.753 17.514 12.824 17.449C12.894 17.384 12.922 17.012 12.808 16.749C12.693 16.487 12.143 16.042 11.612 15.867C11.082 15.692 10.65 15.628 10.314 15.762C9.978 15.896 8.909 16.174 8.125 16.494Z" fill="white"/>
+                            </svg>
+                            <span>Share on WhatsApp</span>
+                        </a>
+                    `;
+                }
+            }
+
+            // 4. Firework animation logic
+            function createFirework() {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = `${Math.random() * 100}%`;
+                firework.style.bottom = '0'; // Start from bottom
+                
+                const launchAngle = (Math.random() - 0.5) * 60; // -30 to +30 deg
+                firework.style.transform = `rotate(${launchAngle}deg)`;
+                
+                fireworksContainer.appendChild(firework);
+
+                // Create an explosion at the end of the launch
+                setTimeout(() => {
+                    firework.style.opacity = 0; // Hide the launch trail
+                    const x = firework.offsetLeft;
+                    const y = firework.offsetTop - 200; // Position of explosion
+
+                    const particleCount = 50;
+                    const angleIncrement = (360 / particleCount);
+                    const hue = Math.random() * 360;
+
+                    for (let i = 0; i < particleCount; i++) {
+                        const particle = document.createElement('div');
+                        particle.className = 'particle';
+                        particle.style.backgroundColor = `hsl(${hue + (Math.random() - 0.5) * 50}, 100%, 70%)`;
+                        particle.style.left = `${x}px`;
+                        particle.style.top = `${y}px`;
+
+                        const angle = i * angleIncrement;
+                        const radians = angle * (Math.PI / 180);
+                        const power = Math.random() * 150 + 50;
+                        const translateX = Math.cos(radians) * power;
+                        const translateY = Math.sin(radians) * power;
+                        
+                        particle.style.animation = 'none'; // reset animation
+                        void particle.offsetWidth; // trigger reflow
+                        particle.style.animation = `firework-explode 0.8s ease-out forwards`;
+                        particle.style.transform = `translate(${translateX}px, ${translateY}px) scale(1)`;
+
+                        fireworksContainer.appendChild(particle);
+
+                        // Remove particle after animation
+                        setTimeout(() => particle.remove(), 800);
+                    }
+                    
+                    // Remove firework element after a delay
+                    setTimeout(() => firework.remove(), 100);
+
+                }, 1000);
+            }
+
+            // Trigger fireworks on load and then periodically
+            createFirework(); // Initial burst
+            setInterval(createFirework, 3000);
+        });
+    </script>
+</body>
+</html>
+<script type="text/javascript">
+	atOptions = {
+		'key' : '2f54663476f137b0861be47712c3bf1e',
+		'format' : 'iframe',
+		'height' : 50,
+		'width' : 320,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/2f54663476f137b0861be47712c3bf1e/invoke.js"></script>
